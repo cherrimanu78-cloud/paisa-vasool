@@ -36,8 +36,6 @@ export default function Home() {
         <button onClick={()=>setTab("home")} style={{border:"none",background:"none"}}>🛍️<br/>Stores</button>
         <button onClick={()=>setTab("wallet")} style={{border:"none",background:"none"}}>👛<br/>Wallet</button>
         <button onClick={()=>setTab("profile")} style={{border:"none",background:"none"}}>👤<br/>Profile</button>
-        <button onClick={()=>setTab("submit")} style={{border:"none",background:"none"}}>📝<br/>Submit</button>
-      </div>
-    </div>
-  );
+        <button onClick={()=>setTab("submit")} style={{border:"none",background:"none"}}>📝<br/>Submit</button><button onClick={()=>setTab("profile")} style={{border:"none",background:"none"}}>👤<br/>Profile</button><button onClick={()=>setTab("admin")} style={{border:"none",background:"none",color:"red"}}>🔐<br/>Admin</button></div>
+</div>);}
 }
