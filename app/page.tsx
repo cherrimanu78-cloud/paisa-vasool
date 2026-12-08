@@ -62,7 +62,7 @@ export default function Home() {
   const [orders, setOrders] = useState<any[]>([]); const [cards, setCards] = useState<any[]>([]);
   const [leavingTo, setLeavingTo] = useState(""); const [msg, setMsg] = useState("");
   const [adminPass, setAdminPass] = useState(""); const [isAdmin, setIsAdmin] = useState(false); const [approveAmt, setApproveAmt] = useState<any>({});
-  const [logoTap, setLogoTap] = useState(0);|
+  const [logoTap, setLogoTap] = useState(0);
 const [showWithdraw, setShowWithdraw] = useState(false); const [withdrawUPI, setWithdrawUPI] = useState(""); const [withdraws, setWithdraws] = useState<any[]>([]);
   const isAdminPhone = phone === ADMIN_PHONE;
   useEffect(() => { setPhoto(localStorage.getItem("pv_photo") || ""); setName(localStorage.getItem("pv_name") || ""); setPhone(localStorage.getItem("pv_phone") || ""); if (localStorage.getItem("pv_login") === "yes") setLoggedIn(true); setOrders(JSON.parse(localStorage.getItem("pv_orders") || "[]"));setWithdraws(JSON.parse(localStorage.getItem("pv_withdraws") || "[]")); setCards(JSON.parse(localStorage.getItem("pv_cards") || "[]")); }, []);
