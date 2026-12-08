@@ -1,11 +1,4 @@
-
-"use client";
-import { useState } from "react";
-const stores = [
-  { name: "Flipkart", color: "#2874F0" },
-  { name: "AJIO", color: "#D4A017" },
-  { name: "Myntra", color: "#FF3F6C" },
-  { name: "Meesho", color: "#570D57" },
+Meesho", color: "#570D57" },
   { name: "Amazon", color: "#FF9900" },
 ];
 export default function Home() {
