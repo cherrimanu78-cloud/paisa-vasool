@@ -1,6 +1,13 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 const stores = [{name:"Flipkart",color:"#2874F0"},{name:"AJIO",color:"#D4A017"},{name:"Myntra",color:"#FF3F6C"},{name:"Meesho",color:"#570D57"},{name:"Amazon",color:"#FF9900"}];
+function ScratchCard({c,i,onScratch}:any){
+const canvasRef=useRef<any>(null);
+const [done,setDone]=useState(c.scratched);
+useEffect(()=>{if(!canvasRef.current||done)return;const cv=canvasRef.current;const ctx=cv.getContext("2d");ctx.fillStyle="#C0C0C0";ctx.fillRect(0,0,300,80);ctx.fillStyle="#555";ctx.font="bold 18px sans-serif";ctx.fillText("✦ SCRATCH HERE ✦",80,45);},[done]);
+const doScratch=(e:any)=>{if(done)return;const cv=canvasRef.current;const ctx=cv.getContext("2d");const r=cv.getBoundingClientRect();const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;const y=(e.touches?e.touches[0].clientY:e.clientY)-r.top;ctx.globalCompositeOperation="destination-out";ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();};
+const check=()=>{const cv=canvasRef.current;const ctx=cv.getContext("2d");const d=ctx.getImageData(0,0,300,80).data;let clear=0;for(let k=3;k<d.length;k+=4){if(d[k]===0)clear++;}if(clear>1500){setDone(true);onScratch(i);}};
+return(<div style={{background:"linear-gradient(135deg,#0B3D2E,#FF6B00)",padding:16,borderRadius:16,marginBottom:12,color:"#fff"}}><div style={{display:"flex",justifyContent:"space-between"}}><b>{c.store} - {c.orderId}</b><span style={{fontSize:11}}>{c.date}</span></div>{done?<div style={{textAlign:"center",padding:"14px 0"}}><div style={{fontSize:30,fontWeight:"bold",color:"#FFD700"}}>₹{c.amount} Won! 🎉</div></div>:<div style={{position:"relative",marginTop:12}}><div style={{background:"linear-gradient(90deg,#FFD700,#FFF8DC)",color:"#0B3D2E",textAlign:"center",padding:22,borderRadius:12,fontWeight:"bold",fontSize:22}}>₹{c.amount} Inside! 🎁</div><canvas ref={canvasRef} width={300} height={80} onMouseMove={doScratch} onTouchMove={doScratch} onMouseUp={check} onTouchEnd={check} style={{position:"absolute",top:0,left:0,width:"100%",height:"100%",borderRadius:12,touchAction:"none"}} /></div>}<div style={{fontSize:11,marginTop:8,textAlign:"center"}}>{done?"Scratch Completed ✅":"👆 Vellu Tho Goku - Scratch Chey!"}</div></div>);}
 export default function Home(){
   const [tab,setTab]=useState("home");
   const [photo,setPhoto]=useState("");
