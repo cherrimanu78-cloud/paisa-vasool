@@ -58,9 +58,10 @@ export default function Home() {
 <button onClick={() => { window.open("https://" + leavingTo.toLowerCase() + ".com", "_blank"); setLeavingTo(""); }} style={{ background: "#FF6B00", color: "#fff", padding: "12px 24px", border: "none", borderRadius: 30, fontWeight: "bold", marginTop: 16, width: "100%" }}>Continue to {leavingTo}</button>
 <br />
 <button onClick={() => setLeavingTo("")} style={{ marginTop: 10, border: "none", background: "none" }}>Go Back</button>
-</div>
-); return (
-<div style={{ maxWidth: 430, margin: "0 auto", minHeight: "100vh", background: "#FFF8EE", paddingBottom: 90, fontFamily: "sans-serif" }}>
+  </div>
+); 
+return (
+ <div style={{ maxWidth: 430, margin: "0 auto", minHeight: "100vh", background: "#FFF8EE", paddingBottom: 90, fontFamily: "sans-serif" }}>
       <div style={{ background: "#0B3D2E", color: "#fff", padding: 16, display: "flex", justifyContent: "space-between", alignItems: "center", borderRadius: "0 0 24px 24px" }}><div onClick={onLogoTap} style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}><div style={{ width: 40, height: 40, background: "linear-gradient(135deg,#FF6B00,#22c55e)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, fontWeight: "bold" }}>₹</div><b style={{ fontSize: 20 }}>Paisa Vasool</b></div><div onClick={() => setTab("profile")}>{photo ? <img src={photo} style={{ width: 40, height: 40, borderRadius: "50%", objectFit: "cover" }} /> : <div style={{ width: 40, height: 40, background: "rgba(255,255,255,0.2)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>👤</div>}</div></div>
       {msg && <div style={{ background: "#D1FAE5", padding: 10, margin: 12, borderRadius: 12, fontSize: 13, textAlign: "center" }}>{msg} <span onClick={() => setMsg("")}>✕</span></div>}
       {tab === "home" && <div style={{ padding: 16 }}><h1 style={{ fontSize: 28, lineHeight: 1.2, margin: 0 }}>Store Lo Order Cheyandi<br />48 Hours Lo Money Gelchukondi</h1><p style={{ color: "#666", fontSize: 14 }}>Hi {loggedIn ? name : "Guest"}! Your favorite stores, with a little something back.</p><div style={{ background: "linear-gradient(90deg,#FF6B00,#0B3D2E)", color: "#fff", padding: 16, borderRadius: 16 }}><b>Store Lo Order Cheyandi! 48 Hours Lo Scratch Card Tho Money Gelchukondi!</b><div style={{ fontSize: 13 }}>Your Order is Under Verification! Delivery Confirm Ayyaka - 48 Hours Lo - Nee Scratch Card Unlock Avuthadhi! Win ₹5 to ₹100. Scratch Card is given by Paisa Vasool, NOT by store.</div></div>
