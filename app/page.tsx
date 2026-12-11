@@ -47,8 +47,19 @@ export default function Home() {
   const onLogoTap = () => { const n = logoTap + 1; setLogoTap(n); if (n >= 5) { setLogoTap(0); setTab("admin"); setMsg("Secret Admin Open Aindhi!"); } };
   const doTrack = () => { const f = orders.find((o: any) => o.orderId.toLowerCase() === trackId.toLowerCase()); if (!f) { setTrackResult({ notFound: true }); return; } setTrackResult(f); };
   const copyRefer = () => { navigator.clipboard.writeText("Nenu Paisa Vasool lo Shop Chesi Money Geluchukuntunna! Nee Code: " + referCode + " - App lo Sign Up Chey!"); setMsg("Refer Code Copy Aindhi! Friend Ki Pampu!"); };
-  if (leavingTo) return (<div style={{ padding: 30, textAlign: "center", fontFamily: "sans-serif", maxWidth: 430, margin: "0 auto" }}><h1>You are leaving Paisa Vasool</h1><p>You will go to {leavingTo} official website.</p><div style={{ background: "#FFF7ED", padding: 14, borderRadius: 12, fontSize: 12, color: "#555", lineHeight: 1.6, textAlign: "left" }}><b>Affiliate Disclosure:</b> Paisa Vasool is NOT owned by {leavingTo}. We are an independent rewards app. When you shop via our link, we may earn a small commission from our affiliate partner (Cuelinks) at NO extra cost to you. Scratch Card is given by Paisa Vasool only, NOT by {leavingTo}.</div><button onClick={() => { window.open("https://www." + leavingTo.toLowerCase() + ".com", "_blank"); setLeavingTo(""); }} style={{ background: "#FF6B00", color: "#fff", padding: "12px 24px", border: "none", borderRadius: 30, fontWeight: "bold", marginTop: 16, width: "100%" }}>Continue to {leavingTo} →</button><br /><button onClick={() => setLeavingTo("")} style={{ marginTop: 10, border: "none", background: "none" }}>Go Back</button></div></div>);
-  return (
+   if (leavingTo) return (
+<div style={{ padding: 30, textAlign: "center", fontFamily: "sans-serif", maxWidth: 430, margin: "0 auto" }}>
+<h1>You are leaving Paisa Vasool official website.</h1>
+<p>You will go to {leavingTo} official website.</p>
+<div style={{ background: "#FFF7ED", padding: 14, borderRadius: 12, fontSize: 12, color: "#555", lineHeight: 1.6, textAlign: "left" }}>
+<b>Affiliate Disclosure</b>
+<p>Paisa Vasool is NOT owned by {leavingTo}. We are an independent rewards app. When you shop via our link, we may earn a small commission at NO extra cost to you. Scratch Card is given by Paisa Vasool only, NOT by {leavingTo}.</p>
+</div>
+<button onClick={() => { window.open("https://" + leavingTo.toLowerCase() + ".com", "_blank"); setLeavingTo(""); }} style={{ background: "#FF6B00", color: "#fff", padding: "12px 24px", border: "none", borderRadius: 30, fontWeight: "bold", marginTop: 16, width: "100%" }}>Continue to {leavingTo}</button>
+<br />
+<button onClick={() => setLeavingTo("")} style={{ marginTop: 10, border: "none", background: "none" }}>Go Back</button>
+</div>
+); return (
     <div style={{ maxWidth: 430, margin: "0 auto", minHeight: "100vh", background: "#FFF8EE", paddingBottom: 90, fontFamily: "sans-serif" }}>
       <div style={{ background: "#0B3D2E", color: "#fff", padding: 16, display: "flex", justifyContent: "space-between", alignItems: "center", borderRadius: "0 0 24px 24px" }}><div onClick={onLogoTap} style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}><div style={{ width: 40, height: 40, background: "linear-gradient(135deg,#FF6B00,#22c55e)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, fontWeight: "bold" }}>₹</div><b style={{ fontSize: 20 }}>Paisa Vasool</b></div><div onClick={() => setTab("profile")}>{photo ? <img src={photo} style={{ width: 40, height: 40, borderRadius: "50%", objectFit: "cover" }} /> : <div style={{ width: 40, height: 40, background: "rgba(255,255,255,0.2)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>👤</div>}</div></div>
       {msg && <div style={{ background: "#D1FAE5", padding: 10, margin: 12, borderRadius: 12, fontSize: 13, textAlign: "center" }}>{msg} <span onClick={() => setMsg("")}>✕</span></div>}
