@@ -1,5 +1,4 @@
 import "./globals.css";
-import Script from "next/script";
 
 export const metadata = {
   title: "Paisa Vasool",
@@ -24,7 +23,7 @@ export default function RootLayout({
       </head>
       <body>
         {children}
-       </body> 
+      </body>
     </html>
   );
 }
