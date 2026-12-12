@@ -24,17 +24,7 @@ export default function RootLayout({
       </head>
       <body>
         {children}
-        <Script id="cuelinks" strategy="afterInteractive">
-          {`var cId = '342099';
-          (function(d, t) {
-            var s = document.createElement('script');
-            s.type = 'text/javascript';
-            s.async = true;
-            s.src = 'https://cdn0.cuelinks.com/js/cuelinksv2.js';
-            document.getElementsByTagName('body')[0].appendChild(s);
-          }());`}
-        </Script>
-      </body>
+        
     </html>
   );
 }
