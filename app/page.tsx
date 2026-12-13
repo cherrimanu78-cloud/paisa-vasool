@@ -143,4 +143,4 @@ return (
       <div style={{ position: "fixed", bottom: 0, maxWidth: 430, width: "100%", background: "#fff", borderTop: "1px solid #eee", display: "flex", justifyContent: "space-around", padding: "12px 0", fontSize: 11, fontWeight: "bold" }}><button onClick={() => setTab("home")} style={{ border: "none", background: "none" }}>🏠<br />{T.home}</button><button onClick={() => setTab("wallet")} style={{ border: "none", background: "none" }}>👛<br />{T.wallet}</button><button onClick={() => setTab("submit")} style={{ border: "none", background: "none" }}>📝<br />{T.submit}</button><button onClick={() => setTab("info")} style={{ border: "none", background: "none" }}>ℹ️<br />{T.info}</button><button onClick={() => setTab("profile")} style={{ border: "none", background: "none" }}>👤<br />{T.profile}</button></div>
     </div>
   );
-}
+    }
