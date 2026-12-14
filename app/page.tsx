@@ -2,7 +2,6 @@
 import { useState, useEffect, useRef } from "react";
 import { initializeApp } from "firebase/app";
 import { getDatabase, ref, push, set, get, update } from "firebase/database";
-const db = getDatabase();
 const firebaseConfig = {
   apiKey: "AIzaSyAD0jdJd1ge2kVLaBo4boW92csfN4ZKcO0",
   authDomain: "paisavasool-df44a.firebaseapp.com",
