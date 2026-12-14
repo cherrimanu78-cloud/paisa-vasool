@@ -1,4 +1,3 @@
-
 export const metadata = {
   title: "Paisa Vasool",
   description: "Paisa Vasool - Shop Chey, Scratch Chey, Money Geluchuko!",
