@@ -82,7 +82,7 @@ const LANGS: any = {
     how: "How It Works - 3 Steps:", how1: "1️⃣ Shop Now Click Chey - Store Ki Vellu", how2: "2️⃣ Nee Order Tho Tirigi Vachi Submit Chey", how3: "3️⃣ Return Time (7-15 Days) Ayyaka + Verification Ayyaka Scratch Card Win Chey!",
     wallet: "Wallet", submit: "Submit", info: "Info", profile: "Profile", home: "Home",
     balance: "Available Balance (Scratched Cards)", withdrawBtn: "Withdraw Now", myCards: "🎫 My Scratch Cards", myOrders: "📦 My Orders", myWithdraws: "💰 My Withdraws",
-    submitOrder: "Submit Order", orderId: "Order ID", amount: "Amount ₹", neam:userneam", submitBtn: "Submit",
+    submitOrder: "Submit Order", orderId: "Order ID", amount: "Amount ₹", neam: "userneam", submitBtn: "Submit",
     trackTitle: "📦 Track Order", trackBtn: "Track Chey", referTitle: "👯 Refer & Earn!", copyShare: "📤 WhatsApp Lo Share Chey", loginBtn: "Login / Sign Up", adminBtn: "🔐 Admin Panel - Secret (Only For You)",
     withdrawable: "Withdrawable", withdrawn: "Withdrawn", confirmed: "Confirmed", pending: "Pending", noCards: "No cards yet - Return Time + Verification Ayyaka Vastadhi!", noOrders: "No Orders", noWithdraws: "No Withdraws Yet!",
     reviewTitle: "⭐ App Reviews - Users Em Antunnaru? (50 Reviews)", reviewSub: "Nee Experience Ni Cheppu - Vere Vallaki Help Avuthadhi!", yourName: "Nee Peru", yourReview: "Nee Review Raayi...", submitReview: "Review Post Chey", noReviews: "Inka Reviews Levu - First Review Nuvve Petti!", deleteBtn: "Delete ❌", reviewThanks: "Review Post Ayyindhi! Thanks Mama!",
