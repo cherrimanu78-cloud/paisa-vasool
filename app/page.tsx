@@ -162,7 +162,9 @@ partnerTitle:"Partner With Us!", partnerText:"Shopping App / Brand unna - Mana A
 partnerText2:"Meeru Shopping App / Brand naduputhunnara? Paisa Vasool lo mee Store ni chupinchukovalante - Mail cheyandi: paisavasool81@gmail.com - 24-48 hrs lo reply istham!",
 partnerBtn:"Contact Us"
 }
-};export default function Home() {
+};
+LANGS.hi = { ...LANGS.te, welcome:"Aapke Favorite Stores!", welcomeBackSub:"Paisa Vasool me phir se swagat hai!", bannerTitle:"Store Me Order Karo! Scratch Card Jeeto!", bannerSub:"Order Verify + Return Time Ke Baad Card Unlock Hoga!", partner:"Partner Stores", loginTitle:"Shop Karo - Scratch Karo - Money Jeeto!", loginReg:"Register Karo", loginLog:"Login Karo" };
+LANGS.en = { ...LANGS.te, welcome:"Your Favorite Stores!", welcomeBackSub:"Welcome back to Paisa Vasool!", bannerTitle:"Order in Store! Win Scratch Card!", bannerSub:"After Order Verification + Return Time - Card Will Unlock!", partner:"Partner Stores", loginTitle:"Shop - Scratch - Win Money!", loginReg:"Register", loginLog:"Login" };export default function Home() {
 const [tab, setTab] = useState("home");
 const [photo, setPhoto] = useState("");
 const [name, setName] = useState("");
@@ -228,7 +230,7 @@ const [meeshoProducts, setMeeshoProducts] = useState<any[]>([
 {name:"Product 10 - Rs.299", img:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400", link:"https://www.meesho.com"}
 ]);
 const [storeLinks, setStoreLinks] = useState<any[]>(["https://fkrt.co/SeZ6Lm","https://myntr.in/H4Rfdz","https://ajiio.co/icbL2b","https://bilty.co/vA4QYt","https://bilty.co/NsoDnr","https://bilty.co/yyNx1Z","https://bilty.co/LJh3G9","https://www.meesho.com"]);
-const T = LANGS.te;
+const T = LANGS[lang] || LANGS.te;
 const BANNERS = [
 {t:"Flipkart Big Sale - Live!", s:"Shop Chey - Rs.5 to Rs.500 Scratch Card!", bg:"linear-gradient(90deg,#FF6B00,#FF9800)"},
 {t:"Myntra Fashion Fest", s:"Fashion + Scratch Card = Double Benefit!", bg:"linear-gradient(90deg,#E91E63,#FF6B00)"},
@@ -247,8 +249,6 @@ const getStoreLink = (idx:number) => storeLinks[idx] || stores[idx].link;
 useEffect(() => { if (!msg) return; const t = setTimeout(() => setMsg(""), 3000); return () => clearTimeout(t); }, [msg]);
 useEffect(() => { const id = setInterval(() => setBannerIdx((p) => (p + 1) % 4), 4000); return () => clearInterval(id); }, []);
 useEffect(() => {
-const savedLang = localStorage.getItem("pv_lang");
-if (savedLang) setLang(savedLang);
 setPhoto(localStorage.getItem("pv_photo") || "");
 setName(localStorage.getItem("pv_name") || "");
 setPhone(localStorage.getItem("pv_phone") || "");
@@ -262,6 +262,8 @@ const ss = JSON.parse(localStorage.getItem("pv_store_photos") || "[]");
 if (ss.length === 8) setStorePhotos(ss);
 const sr = JSON.parse(localStorage.getItem("pv_reviews") || "[]");
 if (sr.length > 0) setReviews(sr);
+const savedLang = localStorage.getItem("pv_lang");
+if (savedLang) setLang(savedLang);
 import("firebase/database").then(({ onValue }) => {
 onValue(ref(db, "orders"), (snap) => {
 const val = snap.val();
@@ -806,9 +808,17 @@ if (selectedStore) return (
 <b style={{ fontSize: 14 }}>{T.affRulesTitle}</b>
 <p style={{ fontSize: 12, color: "#555", whiteSpace: "pre-line", margin: "6px 0 0" }}>{T.affRulesText}</p>
 </div>
+{selectedStore.name === "Meesho" ? (
+<button onClick={() => document.getElementById("meesho10")?.scrollIntoView({ behavior: "smooth" })} style={{ width: "100%", marginTop: 16, background: "#570D57", color: "#fff", padding: 16, border: "none", borderRadius: 30, fontWeight: "bold", fontSize: 17 }}>Kindha 10 Products Chudu ↓</button>
+) : (
 <button onClick={() => window.open(getStoreLink(stores.indexOf(selectedStore)), "_blank")} style={{ width: "100%", marginTop: 16, background: selectedStore.btn, color: "#fff", padding: 16, border: "none", borderRadius: 30, fontWeight: "bold", fontSize: 17 }}>{T.storeShopBtn} {selectedStore.name}</button>
+)}
 {selectedStore.name === "Meesho" && (
-<div style={{ marginTop: 16 }}>
+<div id="meesho10" style={{ marginTop: 16 }}>
+<div style={{ background: "#FFF3E0", border: "2px solid #FF6B00", padding: 12, borderRadius: 12, marginBottom: 12, textAlign: "center" }}>
+<b style={{ fontSize: 14, color: "#E65100" }}>Only Ee 10 Products Link Nundi Matrame Card Vasthundi!</b>
+<p style={{ fontSize: 12, color: "#555", margin: "6px 0 0" }}>Shop at Meesho Button Nundi Velthe Card Ravu! Kindha Unna 10 Products Lo Okati Click Chesi Order Cheyali - Appude Card Vasthundi!</p>
+</div>
 <h3>Meesho Top 10 Products</h3>
 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
 {meeshoProducts.map((p:any, i:number) => (
@@ -834,8 +844,11 @@ return (
 <div style={{ width: 40, height: 40, background: "linear-gradient(135deg,#FF6B00,#22c55e)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, fontWeight: "bold" }}>Rs.</div>
 <b style={{ fontSize: 20 }}>Paisa Vasool</b>
 </div>
+<div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+<div onClick={() => { const next = lang === "te" ? "hi" : lang === "hi" ? "en" : "te"; changeLang(next); }} style={{ width: 40, height: 40, background: "#fff", color: "#0B3D2E", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: "bold", cursor: "pointer" }}>{lang === "te" ? "Tel" : lang === "hi" ? "Hin" : "Eng"}</div>
 <div onClick={() => setTab("profile")}>
 {photo ? <img src={photo} style={{ width: 40, height: 40, borderRadius: "50%", objectFit: "cover" }} /> : <div style={{ width: 40, height: 40, background: "rgba(255,255,255,0.2)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>👤</div>}
+</div>
 </div>
 </div>
 {msg && <div style={{ background: "#D1FAE5", padding: 10, margin: 12, borderRadius: 12, fontSize: 13, textAlign: "center" }}>{msg} <span onClick={() => setMsg("")}>X</span></div>}
