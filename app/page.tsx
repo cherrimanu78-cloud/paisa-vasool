@@ -163,7 +163,417 @@ partnerText2:"Meeru Shopping App / Brand naduputhunnara? Paisa Vasool lo mee Sto
 partnerBtn:"Contact Us"
 }
 };
-LANGS.hi = { ...LANGS.te, welcome:"Aapke Favorite Stores!", welcomeBackSub:"Paisa Vasool me phir se swagat hai!", bannerTitle:"Store Me Order Karo! Scratch Card Jeeto!", bannerSub:"Order Verify + Return Time Ke Baad Card Unlock Hoga!", partner:"Partner Stores", loginTitle:"Shop Karo - Scratch Karo - Money Jeeto!", loginReg:"Register Karo", loginLog:"Login Karo" };
+{tab === "wallet" && (
+<div style={{ padding: 16 }}>
+<div style={{ background: "#0B3D2E", color: "#fff", padding: 20, borderRadius: 16 }}>
+<div>{T.balance}</div>
+<div style={{ fontSize: 32, fontWeight: "bold" }}>Rs.{total}.00</div>
+<div>{T.totalCards}: {myCards.length} | {T.totalOrders}: {myOrders.length} | Pending: {pendingOrdersCount}</div>
+<div style={{ fontSize: 12, marginTop: 6 }}>Min Withdraw Rs.{minWithdraw}</div>
+</div>
+<div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginTop: 12 }}>
+<div style={{ background: "#FFF8E1", padding: 14, borderRadius: 14, border: "1px dashed #FF9800" }}>
+<small>{T.pending} - {pendingCardsCount} Cards</small>
+<div style={{ fontSize: 22, fontWeight: "bold", color: "#8D4B00" }}>{pendingCardsCount > 0 ? "Locked" : "Rs.0.00"}</div>
+<div style={{ fontSize: 11, color: "#666" }}>{pendingCardsCount > 0 ? T.comingSoon : T.pendingNoCard}</div>
+</div>
+<div style={{ background: "#E3F2FD", padding: 14, borderRadius: 14 }}>
+<small>{T.confirmed}</small>
+<div style={{ fontSize: 22, fontWeight: "bold", color: "#0D47A1" }}>Rs.{total}.00</div>
+</div>
+<div style={{ background: isWithdrawReady ? "#22c55e" : "#E8F5E9", padding: 14, borderRadius: 14 }}>
+<small>{T.withdrawable} {isWithdrawReady ? "Ready!" : "Locked"}</small>
+<div style={{ fontSize: 22, fontWeight: "bold" }}>Rs.{withdrawable}.00</div>
+</div>
+<div style={{ background: "#F5F5F5", padding: 14, borderRadius: 14 }}>
+<small>{T.withdrawn}</small>
+<div style={{ fontSize: 22, fontWeight: "bold" }}>Rs.{paidWithdrawn}.00</div>
+</div>
+</div>
+{!isWithdrawReady && <div style={{ background: "#FFF7ED", border: "1px solid #FFD9B0", padding: 12, borderRadius: 12, marginTop: 12, fontSize: 13, textAlign: "center" }}>Rs.{minWithdraw} ayyaka matrame Withdraw - Ippudu Rs.{withdrawable} undhi. Inka Rs.{minWithdraw - withdrawable} kavali!</div>}
+<button onClick={() => { if (!isWithdrawReady) { alert("Rs." + minWithdraw + " ayyaka matrame Withdraw!"); return; } setShowWithdrawForm(!showWithdrawForm); }} style={{ width: "100%", marginTop: 12, background: isWithdrawReady ? "#7B2FF7" : "#999", color: "#fff", padding: 12, border: "none", borderRadius: 30, fontWeight: "bold" }}>{showWithdrawForm ? "Close" : T.withdrawBtn + " - Rs." + withdrawable}</button>
+{showWithdrawForm && isWithdrawReady && (
+<div style={{ background: "#fff", padding: 14, borderRadius: 14, marginTop: 10, border: "1px solid #eee" }}>
+<b style={{ fontSize: 13 }}>UPI ID (or) Phone Number</b>
+<input value={upi} onChange={e => setUpi(e.target.value)} placeholder="Ex: 1234567890 / 1234567890@okhdfc" style={{ width: "100%", padding: 12, borderRadius: 12, marginTop: 8, boxSizing: "border-box" }} />
+<input value={withdrawAmt} onChange={e => setWithdrawAmt(e.target.value)} placeholder={"Withdraw Amount - Min Rs." + minWithdraw + ", Max Rs." + withdrawable} style={{ width: "100%", padding: 12, borderRadius: 12, marginTop: 10, boxSizing: "border-box" }} />
+<button onClick={requestWithdraw} disabled={busy} style={{ width: "100%", marginTop: 10, background: busy ? "#999" : "#22c55e", color: "#fff", padding: 12, border: "none", borderRadius: 30, fontWeight: "bold" }}>{busy ? T.submitting : "Confirm Withdraw"}</button>
+</div>
+)}
+<div style={{ display: "flex", gap: 6, marginTop: 14 }}>
+{["cards","orders","withdraws"].map(k => (
+<button key={k} onClick={() => { setWalletTab(k); setOrderFilter("All"); }} style={{ flex: 1, padding: 10, borderRadius: 20, border: "none", background: walletTab === k ? "#0B3D2E" : "#fff", color: walletTab === k ? "#fff" : "#333", fontWeight: "bold", fontSize: 12 }}>{k === "cards" ? "My Cards" : k === "orders" ? "My Orders" : "My Withdraws"}</button>
+))}
+</div>
+<div style={{ display: "flex", gap: 6, marginTop: 8 }}>
+{["All","Pending","Approved","Rejected"].map(f => (
+<button key={f} onClick={() => setOrderFilter(f)} style={{ flex: 1, padding: 8, borderRadius: 20, border: "none", background: orderFilter === f ? "#FF6B00" : "#fff", color: orderFilter === f ? "#fff" : "#333", fontWeight: "bold", fontSize: 12 }}>{f}</button>
+))}
+</div>
+{walletTab === "withdraws" && (
+<div style={{ marginTop: 12 }}>
+<h3>{T.myWithdraws}</h3>
+{myWithdraws.filter((w:any) => orderFilter === "All" ? true : w.status === orderFilter).length === 0 ? <div style={{ background: "#fff", padding: 14, borderRadius: 14 }}>{T.noWithdraws}</div> : myWithdraws.filter((w:any) => orderFilter === "All" ? true : w.status === orderFilter).map((w:any, i:number) => (
+<div key={i} style={{ background: "#fff", padding: 12, borderRadius: 12, marginBottom: 8 }}>
+<b>Rs.{w.amount} - {w.upi}</b>
+<div style={{ fontSize: 12 }}>{w.date} - Status: {w.status} | Phone: {w.phone}</div>
+</div>
+))}
+</div>
+)}
+{walletTab === "cards" && (
+<div style={{ marginTop: 12 }}>
+<h3>{T.myCards} - {orderFilter}</h3>
+{myCards.filter((c:any) => orderFilter === "All" ? true : orderFilter === "Pending" ? !c.scratched : orderFilter === "Approved" ? c.scratched : false).length === 0 ? <div style={{ background: "#fff", padding: 16, borderRadius: 16 }}>{T.noCards}</div> : myCards.filter((c:any) => orderFilter === "All" ? true : orderFilter === "Pending" ? !c.scratched : orderFilter === "Approved" ? c.scratched : false).map((c:any, i:number) => (
+<ScratchCard key={i} c={c} i={cards.indexOf(c)} onScratch={scratch} T={T} onNextOrder={() => { setTab("home"); setSelectedStore(null); }} />
+))}
+</div>
+)}
+{walletTab === "orders" && (
+<div style={{ marginTop: 12 }}>
+<h3>{T.myOrders} - {orderFilter}</h3>
+{myOrders.filter((o:any) => orderFilter === "All" ? true : o.status === orderFilter).map((o:any, i:number) => (
+<div key={i} style={{ background: "#fff", padding: 14, borderRadius: 14, marginBottom: 8 }}>
+<b>{o.store} - {o.orderId}</b>
+<div>Amount Rs.{o.amount} | {o.orderName || o.submitName || o.userName}</div>
+<div>Status: {o.status} {o.rejectReason ? "- Reason: " + o.rejectReason : ""}</div>
+{o.billPhoto && <img src={o.billPhoto} onClick={() => setZoomPhoto(o.billPhoto)} style={{ width: 80, height: 80, objectFit: "cover", borderRadius: 10, marginTop: 8, cursor: "pointer" }} />}
+{o.status === "Pending" && <button onClick={() => cancelOrder(o)} disabled={busy} style={{ border: "1px solid red", color: "red", background: "#fff", padding: "6px 12px", borderRadius: 8, marginTop: 6 }}>Cancel Order</button>}
+</div>
+))}
+</div>
+)}
+</div>
+)}
+{tab === "submit" && (
+<div style={{ padding: 16 }}>
+<h2>{T.submitOrder}</h2>
+<p style={{ fontSize: 12, color: "#666" }}>{T.submitDesc}</p>
+<select value={store} onChange={e => setStore(e.target.value)} style={{ width: "100%", padding: 12, borderRadius: 12, marginTop: 10 }}>
+{stores.map(s => <option key={s.name}>{s.name}</option>)}
+</select>
+<input value={orderId} onChange={e => setOrderId(e.target.value)} placeholder={T.orderId + " - 6+ digits"} style={{ width: "100%", padding: 12, borderRadius: 12, marginTop: 10, boxSizing: "border-box" }} />
+<input value={amount} onChange={e => setAmount(e.target.value)} placeholder={T.amount} style={{ width: "100%", padding: 12, borderRadius: 12, marginTop: 10, boxSizing: "border-box" }} />
+<input value={submitName} onChange={e => setSubmitName(e.target.value)} placeholder="Your Name - Ex: Rajesh" style={{ width: "100%", padding: 12, borderRadius: 12, marginTop: 10, boxSizing: "border-box" }} />
+<div style={{ background: "#fff", padding: 12, borderRadius: 12, marginTop: 10 }}>
+<b style={{ fontSize: 13 }}>{T.billTitle} Compulsory</b>
+<div style={{ fontSize: 11, color: "#666" }}>{T.billSub}</div>
+<input type="file" accept="image/*" onChange={handleOrderPhoto} style={{ marginTop: 8 }} />
+{orderPhoto && <img src={orderPhoto} style={{ width: "100%", borderRadius: 10, marginTop: 8 }} />}
+</div>
+{submitSuccess && <div style={{ background: "#D1FAE5", padding: 16, borderRadius: 14, marginTop: 12, textAlign: "center" }}><b>{T.orderSubmitted}</b><div style={{ fontSize: 12 }}>{T.orderSubmittedSub}</div></div>}
+<button onClick={doSubmit} disabled={busy} style={{ width: "100%", marginTop: 14, background: busy ? "#999" : "#FF6B00", color: "#fff", padding: 12, border: "none", borderRadius: 30, fontWeight: "bold" }}>{busy ? T.submitting : T.submitBtn}</button>
+</div>
+)}
+{tab === "profile" && (
+<div style={{ padding: 16, textAlign: "center" }}>
+<label>
+{photo ? <img src={photo} style={{ width: 110, height: 110, borderRadius: "50%", objectFit: "cover" }} /> : <div style={{ width: 110, height: 110, background: "#ddd", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 40, margin: "0 auto" }}>👤</div>}
+<input type="file" hidden onChange={handlePhoto} />
+</label>
+<div style={{ background: "linear-gradient(135deg,#0B3D2E,#FF6B00)", color: "#fff", padding: 14, borderRadius: 14, marginTop: 12 }}>
+<div style={{ fontSize: 12 }}>Your User ID</div>
+<div style={{ fontSize: 22, fontWeight: "bold" }}>{userId}</div>
+<button onClick={() => { navigator.clipboard.writeText(userId); setMsg("User ID Copy Ayyindhi! " + userId); }} style={{ marginTop: 8, background: "#fff", color: "#0B3D2E", border: "none", padding: "6px 14px", borderRadius: 20, fontWeight: "bold", fontSize: 12 }}>Copy User ID</button>
+</div>
+<input value={name} onChange={e => setName(e.target.value)} placeholder={T.profileName} style={{ width: "100%", padding: 12, borderRadius: 12, marginTop: 10, boxSizing: "border-box" }} />
+<input value={phone} onChange={e => setPhone(e.target.value)} placeholder={T.profilePhone} style={{ width: "100%", padding: 12, borderRadius: 12, marginTop: 10, boxSizing: "border-box" }} />
+<input value={pass} onChange={e => setPass(e.target.value)} placeholder={T.profilePass} type="password" style={{ width: "100%", padding: 12, borderRadius: 12, border: "1px solid #ddd", marginTop: 8, boxSizing: "border-box" }} />
+{showForgot ? (
+<>
+<input value={newPass} onChange={e => setNewPass(e.target.value)} placeholder={T.profileNewPass} type="password" style={{ width: "100%", padding: 12, borderRadius: 12, border: "1px solid #ddd", marginTop: 8, boxSizing: "border-box" }} />
+<button onClick={doForgot} disabled={busy} style={{ width: "100%", padding: 12, marginTop: 8, background: busy ? "#999" : "#FF9800", color: "#fff", border: "none", borderRadius: 12, fontWeight: "bold" }}>{busy ? T.submitting : T.profileReset}</button>
+</>
+) : <button onClick={() => setShowForgot(true)} style={{ border: "none", background: "none", color: "#0B3D2E", marginTop: 6, fontWeight: "bold" }}>{T.profileForgot}</button>}
+<button onClick={doLogin} disabled={busy} style={{ width: "100%", marginTop: 14, background: busy ? "#999" : "#0B3D2E", color: "#fff", padding: 12, border: "none", borderRadius: 30, fontWeight: "bold" }}>{busy ? T.submitting : T.profileUpdate}</button>
+<button onClick={doLogout} style={{ width: "100%", marginTop: 8, background: "#fff", border: "1px solid #ddd", padding: 12, borderRadius: 30, fontWeight: "bold" }}>{T.profileLogout}</button>
+<button onClick={shareApp} style={{ width: "100%", marginTop: 10, background: "#25D366", color: "#fff", padding: 12, border: "none", borderRadius: 30, fontWeight: "bold" }}>{T.profileShare}</button>
+<div onClick={() => setTab("refer")} style={{ background: "#FFF7ED", padding: 14, borderRadius: 14, marginTop: 14, cursor: "pointer", border: "1px solid #FFD9B0" }}>
+<b>Refer & Earn - Nee Code: {referCode}</b>
+<div style={{ fontSize: 12, color: "#666" }}>{T.profileRefer}</div>
+</div>
+{isAdminPhone && <div style={{ marginTop: 14 }}><button onClick={() => setTab("admin")} style={{ width: "100%", background: "red", color: "#fff", padding: 12, border: "none", borderRadius: 30, fontWeight: "bold" }}>{T.adminBtn}</button></div>}
+</div>
+)}
+{tab === "info" && (
+<div style={{ padding: 16, background: "#FFF8EE" }}>
+<h2>{T.infoTitle}</h2>
+<div style={{ background: "#F3E5F5", padding: 16, borderRadius: 16, marginBottom: 12 }}>
+<b>{T.partnerTitle}</b>
+<p style={{ fontSize: 13, color: "#555" }}>{T.partnerText2}</p>
+</div>
+<div style={{ background: "#fff", padding: 16, borderRadius: 16, marginBottom: 12 }}>
+<b>{T.aboutTitle}</b>
+<p style={{ fontSize: 13, color: "#555" }}>{T.aboutText}</p>
+</div>
+<div style={{ background: "#FFFBEB", padding: 16, borderRadius: 16, marginBottom: 12 }}>
+<b>{T.rulesBoxTitle}</b>
+<p style={{ fontSize: 13, color: "#555", whiteSpace: "pre-line" }}>{T.termsText}</p>
+</div>
+<div style={{ background: "#FFF7ED", padding: 16, borderRadius: 16, marginBottom: 12 }}>
+<b>{T.affRulesTitle}</b>
+<p style={{ fontSize: 13, color: "#555", whiteSpace: "pre-line" }}>{T.affRulesText}</p>
+</div>
+<div style={{ background: "#fff", padding: 16, borderRadius: 16, marginBottom: 12 }}>
+<b>{T.supportTitle}</b>
+<p style={{ fontSize: 13, color: "#555" }}>{T.supportText}</p>
+{stores.map(s => <button key={s.name} onClick={() => window.open(s.support, "_blank")} style={{ width: "100%", marginTop: 8, background: "#fff", border: "1px solid #ddd", padding: 12, borderRadius: 12, fontWeight: "bold", textAlign: "left" }}>{s.name} Support</button>)}
+</div>
+<div style={{ background: "#fff", padding: 16, borderRadius: 16, marginBottom: 12 }}>
+<b>{T.termsTitle}</b>
+<p style={{ fontSize: 13, color: "#555", whiteSpace: "pre-line" }}>{T.termsText}</p>
+</div>
+<div style={{ background: "#fff", padding: 16, borderRadius: 16, marginBottom: 12 }}>
+<b>{T.privacyTitle}</b>
+<p style={{ fontSize: 13, color: "#555" }}>{T.privacyText}</p>
+</div>
+<div style={{ background: "#FFF7ED", padding: 16, borderRadius: 16, marginBottom: 12 }}>
+<b>{T.affTitle2}</b>
+<p style={{ fontSize: 13, color: "#555" }}>{T.affText2}</p>
+</div>
+<div style={{ background: "#fff", padding: 16, borderRadius: 16 }}>
+<b>{T.contactTitle}</b>
+<p style={{ fontSize: 13, color: "#555" }}>{T.contactLine1}<br />{T.contactEmail}<br />{T.contactTime}<br />{T.contactSunday}</p>
+<p style={{ fontSize: 12, color: "#555" }}>{T.contactGrievTitle} {T.contactGrievText}</p>
+<p style={{ fontSize: 12, color: "#555" }}>{T.contactDeleteTitle} {T.contactDeleteText}</p>
+</div>
+</div>
+)}
+{tab === "admin" && (
+<div style={{ padding: 16 }}>
+{!isAdmin ? (
+<div style={{ background: "#fff", padding: 16, borderRadius: 14 }}>
+<h2>{T.adminSecret}</h2>
+<div style={{ background: "#22c55e", color: "#fff", padding: "8px 12px", borderRadius: 20, display: "inline-block", fontSize: 13, fontWeight: "bold", marginBottom: 10 }}>Live: {liveCount} {T.adminLive}</div>
+<input type="password" value={adminPass} onChange={e => setAdminPass(e.target.value)} placeholder={T.adminPassPh} style={{ width: "100%", padding: 12, borderRadius: 10, border: "1px solid #ddd", boxSizing: "border-box" }} />
+<button onClick={doAdmin} disabled={busy} style={{ width: "100%", marginTop: 10, background: busy ? "#999" : "#0B3D2E", color: "#fff", padding: 12, border: "none", borderRadius: 10, fontWeight: "bold" }}>{busy ? T.submitting : T.adminLogin}</button>
+</div>
+) : (
+<div>
+<h2>{T.adminTitle}</h2>
+<div style={{ background: "#22c55e", color: "#fff", padding: "8px 12px", borderRadius: 20, display: "inline-block", fontSize: 13, fontWeight: "bold", marginBottom: 10 }}>Live: {liveCount} {T.adminLive}</div>
+<div style={{ display: "flex", gap: 6, marginTop: 10, flexWrap: "wrap" }}>
+{[["banners", T.adminTabBanner],["reviews", T.adminTabReviews],["orders", T.adminTabOrders],["withdraw", T.adminTabWithdraw],["refer", T.adminTabRefer],["cards", T.adminTabCards],["users", T.adminTabUsers],["links", T.adminTabLinks],["stores", T.adminTabStores]].map(([k,label]) => (
+<button key={k} onClick={() => setAdminTab(k)} style={{ padding: "8px 12px", borderRadius: 20, border: "none", background: adminTab === k ? "#0B3D2E" : "#fff", color: adminTab === k ? "#fff" : "#333", fontWeight: "bold", fontSize: 12 }}>{label}</button>
+))}
+</div>
+<div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginTop: 10 }}>
+<div style={{ background: "#E3F2FD", padding: 12, borderRadius: 12 }}>
+<small>{T.adminTotalOrders}</small>
+<div style={{ fontSize: 20, fontWeight: "bold", color: "#0D47A1" }}>{orders.length}</div>
+</div>
+<div style={{ background: "#FFF8E1", padding: 12, borderRadius: 12 }}>
+<small>{T.adminPending}</small>
+<div style={{ fontSize: 20, fontWeight: "bold", color: "#8D4B00" }}>{orders.filter((o:any) => o.status === "Pending").length}</div>
+</div>
+<div style={{ background: "#E0F7FA", padding: 12, borderRadius: 12 }}>
+<small>Approved</small>
+<div style={{ fontSize: 20, fontWeight: "bold", color: "#00695C" }}>{approvedCount}</div>
+</div>
+<div style={{ background: "#FFF3E0", padding: 12, borderRadius: 12 }}>
+<small>Total Card Amount</small>
+<div style={{ fontSize: 20, fontWeight: "bold", color: "#E65100" }}>Rs.{totalCardAmount}</div>
+</div>
+<div style={{ background: "#FFEBEE", padding: 12, borderRadius: 12 }}>
+<small>{T.adminRejected}</small>
+<div style={{ fontSize: 20, fontWeight: "bold", color: "#C62828" }}>{orders.filter((o:any) => o.status === "Rejected").length}</div>
+</div>
+<div style={{ background: "#E8F5E9", padding: 12, borderRadius: 12 }}>
+<small>{T.adminWithdrawReq}</small>
+<div style={{ fontSize: 20, fontWeight: "bold", color: "#1B5E20" }}>{withdraws.length}</div>
+</div>
+<div style={{ background: "#F3E5F5", padding: 12, borderRadius: 12, gridColumn: "span 2", textAlign: "center" }}>
+<small>{T.adminWithdrawPaid}</small>
+<div style={{ fontSize: 22, fontWeight: "bold", color: "#7B2FF7" }}>Rs.{paidWithdrawn}</div>
+</div>
+</div>
+{adminTab === "banners" && (
+<div style={{ marginTop: 14, background: "#fff", padding: 14, borderRadius: 14 }}>
+<b>{T.bannerUploadTitle}</b>
+<p style={{ fontSize: 12, color: "#666" }}>{T.bannerUploadSub}</p>
+{[0,1,2,3].map(i => (
+<div key={i} style={{ marginTop: 10 }}>
+<b style={{ fontSize: 12 }}>Banner {i + 1}</b>
+<input type="file" accept="image/*" onChange={e => handleBannerUpload(i, e)} style={{ display: "block", marginTop: 4 }} />
+{bannerPhotos[i] && (
+<>
+<img src={bannerPhotos[i]} style={{ width: "100%", borderRadius: 10, marginTop: 6 }} />
+<button onClick={() => removeBannerPhoto(i)} style={{ marginTop: 6, background: "red", color: "#fff", border: "none", padding: "6px 12px", borderRadius: 20 }}>{T.bannerRemove}</button>
+</>
+)}
+</div>
+))}
+</div>
+)}
+{adminTab === "stores" && (
+<div style={{ marginTop: 14, background: "#fff", padding: 14, borderRadius: 14 }}>
+<b>{T.storePhotoTitle}</b>
+<p style={{ fontSize: 12, color: "#666" }}>{T.storePhotoSub}</p>
+{stores.map((s, si) => (
+<div key={si} style={{ marginTop: 10 }}>
+<b style={{ fontSize: 12 }}>{s.name}</b>
+<input type="file" accept="image/*" onChange={e => handleStoreUpload(si, e)} style={{ display: "block", marginTop: 4 }} />
+{storePhotos[si] && (
+<>
+<img src={storePhotos[si]} style={{ width: "100%", borderRadius: 10, marginTop: 6 }} />
+<button onClick={() => removeStorePhoto(si)} style={{ marginTop: 6, background: "red", color: "#fff", border: "none", padding: "6px 12px", borderRadius: 20 }}>{T.storePhotoRemove}</button>
+</>
+)}
+</div>
+))}
+</div>
+)}
+{adminTab === "reviews" && (
+<div style={{ marginTop: 14 }}>
+<h3>{T.adminReviews}</h3>
+{reviews.map((r:any, i:number) => (
+<div key={i} style={{ background: "#fff", padding: 12, borderRadius: 12, marginBottom: 8 }}>
+<b>{r.name} {"⭐".repeat(r.stars)}</b>
+<div style={{ fontSize: 12 }}>{r.text}</div>
+<div style={{ fontSize: 11, color: "#999" }}>{r.date}</div>
+<button onClick={() => deleteReview(i)} disabled={busy} style={{ marginTop: 6, background: busy ? "#999" : "red", color: "#fff", border: "none", padding: "6px 12px", borderRadius: 20 }}>{busy ? "Wait..." : T.deleteBtn}</button>
+</div>
+))}
+</div>
+)}
+{adminTab === "refer" && (
+<div style={{ marginTop: 14, background: "#fff", padding: 14, borderRadius: 14 }}>
+<b>Refer Card - Manual</b>
+<p style={{ fontSize: 12, color: "#666" }}>Friend Order Approve ayyaka - Referrer ki ikkada nundi Card ivvu.</p>
+<input value={referPhone} onChange={e => setReferPhone(e.target.value)} placeholder="Referrer Phone - 10 Digits" style={{ width: "100%", padding: 12, borderRadius: 10, border: "1px solid #ddd", marginTop: 10, boxSizing: "border-box" }} />
+<input value={referAmt} onChange={e => setReferAmt(e.target.value)} placeholder="Refer Card Amount - Ex: 20" style={{ width: "100%", padding: 12, borderRadius: 10, border: "1px solid #ddd", marginTop: 10, boxSizing: "border-box" }} />
+<input value={referFriendOrder} onChange={e => setReferFriendOrder(e.target.value)} placeholder="Friend Order ID - Ex: OD12345" style={{ width: "100%", padding: 12, borderRadius: 10, border: "1px solid #ddd", marginTop: 10, boxSizing: "border-box" }} />
+<button onClick={giveReferCard} disabled={busy} style={{ width: "100%", marginTop: 12, background: busy ? "#999" : "#7B2FF7", color: "#fff", padding: 13, border: "none", borderRadius: 30, fontWeight: "bold" }}>{busy ? T.submitting : "Refer Card Ivu"}</button>
+</div>
+)}
+{adminTab === "cards" && (
+<div style={{ marginTop: 14 }}>
+<h3>All Cards - Admin Delete</h3>
+<p style={{ fontSize: 12, color: "#666" }}>Total Cards: {cards.length} | Total Amount: Rs.{cards.reduce((s:number, c:any) => s + Number(c.amount || 0), 0)}</p>
+{cards.map((c:any, i:number) => (
+<div key={i} style={{ background: "#fff", padding: 12, borderRadius: 12, marginBottom: 8 }}>
+<b>{c.store} - {c.orderId}</b>
+<div style={{ fontSize: 12 }}>Amount: Rs.{c.amount} | Phone: {c.userPhone || c.phone} | Date: {c.date} | {c.scratched ? "Scratched" : "Not Scratched"}</div>
+<button onClick={() => deleteCard(i)} disabled={busy} style={{ marginTop: 8, background: busy ? "#999" : "red", color: "#fff", border: "none", padding: "8px 14px", borderRadius: 20, fontWeight: "bold" }}>{busy ? "Wait..." : "Delete This Card"}</button>
+</div>
+))}
+</div>
+)}
+{adminTab === "users" && (
+<div style={{ marginTop: 14, background: "#fff", padding: 14, borderRadius: 14 }}>
+<b>Users - Password Reset</b>
+<input value={resetPhone} onChange={e => setResetPhone(e.target.value)} placeholder="User Phone - 10 Digits - Ex: 1234567890" style={{ width: "100%", padding: 12, borderRadius: 10, border: "1px solid #ddd", marginTop: 10, boxSizing: "border-box" }} />
+<input value={resetNewPass} onChange={e => setResetNewPass(e.target.value)} placeholder="Kottha Password - Min 4 Digits - Ex: 1234" style={{ width: "100%", padding: 12, borderRadius: 10, border: "1px solid #ddd", marginTop: 10, boxSizing: "border-box" }} />
+<button onClick={() => adminResetPass(resetPhone, resetNewPass)} disabled={busy} style={{ width: "100%", marginTop: 12, background: busy ? "#999" : "#DC2626", color: "#fff", padding: 13, border: "none", borderRadius: 30, fontWeight: "bold" }}>{busy ? T.submitting : "Password Reset Chey"}</button>
+<button onClick={loadUsers} disabled={busy} style={{ width: "100%", marginTop: 10, background: "#0B3D2E", color: "#fff", padding: 12, border: "none", borderRadius: 30, fontWeight: "bold" }}>{busy ? "Wait..." : "Users List Chudu"}</button>
+{adminUsers.map((u:any, i:number) => (
+<div key={i} style={{ background: "#FFF8EE", padding: 12, borderRadius: 12, marginTop: 10 }}>
+<b>{u.name} - {u.phone}</b>
+<div style={{ fontSize: 12 }}>UserID: {u.userId} | Pass: {u.pass} | Refer: {u.referredBy || "-"}</div>
+<button onClick={() => { setResetPhone(u.phone); setResetNewPass("1234"); }} style={{ marginTop: 8, background: "#fff", border: "1px solid #ddd", padding: "6px 12px", borderRadius: 20 }}>1234 ga pettu</button>
+</div>
+))}
+</div>
+)}
+{adminTab === "links" && (
+<div style={{ marginTop: 14 }}>
+<div style={{ background: "#fff", padding: 14, borderRadius: 14 }}>
+<b>Store Links - Ikkada Marchuko!</b>
+<p style={{ fontSize: 12, color: "#666" }}>ExtraPe nundi kottha link vasthe - ikkada paste chesi Save kottu!</p>
+{stores.map((s, si) => (
+<div key={si} style={{ marginTop: 10 }}>
+<b style={{ fontSize: 13 }}>{s.name} Link:</b>
+<input value={storeLinks[si] || ""} onChange={e => { const nl = [...storeLinks]; nl[si] = e.target.value; setStoreLinks(nl); }} placeholder={s.name + " ExtraPe Link"} style={{ width: "100%", padding: 12, borderRadius: 10, border: "1px solid #ddd", marginTop: 4, boxSizing: "border-box" }} />
+</div>
+))}
+<button onClick={saveStoreLinks} disabled={busy} style={{ width: "100%", marginTop: 14, background: busy ? "#999" : "#0B3D2E", color: "#fff", padding: 13, border: "none", borderRadius: 30, fontWeight: "bold" }}>{busy ? "Saving..." : "Save Links"}</button>
+</div>
+<div style={{ background: "#FFF7ED", padding: 14, borderRadius: 14, marginTop: 14, border: "1px solid #FFD9B0" }}>
+<b>Meesho - 10 Products - Admin Edit</b>
+<p style={{ fontSize: 12, color: "#666" }}>Photo + Link + Name - Ikkada marchu!</p>
+{meeshoProducts.map((p:any, i:number) => (
+<div key={i} style={{ background: "#fff", padding: 12, borderRadius: 12, marginTop: 10 }}>
+<b>Product {i + 1}</b>
+<input value={p.name} onChange={e => { const n = [...meeshoProducts]; n[i].name = e.target.value; setMeeshoProducts(n); }} placeholder="Product Name - Ex: Saree - Rs.299" style={{ width: "100%", padding: 10, borderRadius: 10, border: "1px solid #ddd", marginTop: 6, boxSizing: "border-box" }} />
+<input value={p.link} onChange={e => { const n = [...meeshoProducts]; n[i].link = e.target.value; setMeeshoProducts(n); }} placeholder="Meesho ExtraPe Link" style={{ width: "100%", padding: 10, borderRadius: 10, border: "1px solid #ddd", marginTop: 6, boxSizing: "border-box" }} />
+<input type="file" accept="image/*" onChange={e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const n = [...meeshoProducts]; n[i].img = r.result; setMeeshoProducts(n); }; r.readAsDataURL(f); }} style={{ marginTop: 6 }} />
+{p.img && <img src={p.img} style={{ width: "100%", height: 90, objectFit: "cover", borderRadius: 10, marginTop: 6 }} />}
+</div>
+))}
+<button onClick={async () => { await set(ref(db, "meesho_products"), meeshoProducts); alert("Meesho 10 Products Save Ayyayi!"); }} style={{ width: "100%", marginTop: 12, background: "#570D57", color: "#fff", padding: 12, border: "none", borderRadius: 30, fontWeight: "bold" }}>Save Meesho Products</button>
+</div>
+</div>
+)}
+{adminTab === "orders" && (
+<div style={{ marginTop: 14 }}>
+<p>{T.adminOrders} {orders.length}</p>
+<div style={{ display: "flex", gap: 6, marginTop: 8 }}>
+{["All","Pending","Approved","Rejected"].map(f => (
+<button key={f} onClick={() => setAdminOrderFilter(f)} style={{ flex: 1, padding: 8, borderRadius: 20, border: "none", background: adminOrderFilter === f ? "#FF6B00" : "#fff", color: adminOrderFilter === f ? "#fff" : "#333", fontWeight: "bold", fontSize: 12 }}>{f}</button>
+))}
+</div>
+{orders.filter((o:any) => adminOrderFilter === "All" ? true : o.status === adminOrderFilter).map((o:any) => {
+const i = orders.indexOf(o);
+return (
+<div key={i} style={{ background: "#fff", padding: 12, borderRadius: 12, marginBottom: 10, marginTop: 10 }}>
+<b>{o.store} - {o.orderId}</b>
+<div style={{ fontSize: 12 }}>Name: {o.userName || o.submitName} | Phone: {o.userPhone} | UserID: {o.userId || ("PV" + o.userPhone)} | Amount: Rs.{o.amount} | Status: {o.status} {o.reward ? "Card Rs." + o.reward : ""} {o.rejectReason ? "Reason: " + o.rejectReason : ""} | {o.date}</div>
+{o.billPhoto && <img src={o.billPhoto} onClick={() => setZoomPhoto(o.billPhoto)} style={{ width: 80, height: 80, objectFit: "cover", borderRadius: 10, marginTop: 8, cursor: "pointer", border: "1px solid #ddd" }} />}
+<div style={{ marginTop: 8 }}>
+{o.status === "Pending" && (
+<>
+<input type="number" placeholder="Card Amount - Nuvve Kottu Rs." value={approveAmt[i] || ""} onChange={e => setApproveAmt({...approveAmt, [i]: e.target.value})} style={{ padding: 10, width: 180, marginRight: 6, borderRadius: 8, border: "1px solid #ddd" }} />
+<button onClick={() => approve(i)} disabled={busy} style={{ background: busy ? "#999" : "green", color: "#fff", border: "none", padding: "10px 14px", borderRadius: 8 }}>{busy ? "Wait..." : T.adminApprove}</button>
+<button onClick={() => reject(i)} disabled={busy} style={{ background: busy ? "#999" : "red", color: "#fff", border: "none", padding: "10px 14px", borderRadius: 8, marginLeft: 6 }}>{busy ? "Wait..." : T.adminReject}</button>
+</>
+)}
+<button onClick={() => deleteOrder(i)} disabled={busy} style={{ marginLeft: 6 }}>{busy ? "Wait..." : T.adminDeleteOrder}</button>
+</div>
+</div>
+);
+})}
+</div>
+)}
+{adminTab === "withdraw" && (
+<div style={{ marginTop: 14 }}>
+<div style={{ background: "#FFF7ED", padding: 14, borderRadius: 14, border: "1px solid #FFD9B0" }}>
+<b>Withdraw Limit Setting - Ippudu: Rs.{minWithdraw}</b>
+<p style={{ fontSize: 12, color: "#666" }}>Ikkada marchithe - App motham lo auto marchipothundi!</p>
+<input value={newMinWithdraw} onChange={e => setNewMinWithdraw(e.target.value)} placeholder="Kottha Limit - Ex: 100 / 200" style={{ width: "100%", padding: 12, borderRadius: 10, border: "1px solid #ddd", marginTop: 8, boxSizing: "border-box" }} />
+<button onClick={async () => { const v = Number(newMinWithdraw); if (!v || v < 10) { alert("Correct Limit Kottu!"); return; } setMinWithdraw(v); setNewMinWithdraw(String(v)); try { await set(ref(db, "settings/minWithdraw"), v); } catch (e) {} alert("Withdraw Limit - Rs." + v + " ki marchipoyindhi!"); }} disabled={busy} style={{ width: "100%", marginTop: 10, background: "#0B3D2E", color: "#fff", padding: 12, border: "none", borderRadius: 30, fontWeight: "bold" }}>Limit Save Chey</button>
+</div>
+<h3 style={{ marginTop: 14 }}>{T.adminWithdrawTitle}</h3>
+{withdraws.map((w:any, i:number) => (
+<div key={i} style={{ background: "#fff", padding: 12, borderRadius: 12, marginBottom: 8 }}>
+<b>Rs.{w.amount} - {w.upi}</b>
+<div style={{ fontSize: 12 }}>Name: {w.name} | Phone: {w.phone} | UserID: {w.userId && w.userId !== "PVundefined" ? w.userId : (w.phone ? "PV" + w.phone : "Old User")} | {w.date} | Status: {w.status}</div>
+<button onClick={() => approveWithdraw(i)} disabled={busy} style={{ background: busy ? "#999" : "green", color: "#fff", border: "none", padding: "8px 12px", borderRadius: 8, marginTop: 6 }}>{busy ? "Wait..." : T.adminPaid}</button>
+<button onClick={() => rejectWithdraw(i)} disabled={busy} style={{ background: busy ? "#999" : "red", color: "#fff", border: "none", padding: "8px 12px", borderRadius: 8, marginLeft: 6 }}>{busy ? "Wait..." : T.adminReject}</button>
+<button onClick={() => deleteWithdraw(i)} disabled={busy} style={{ marginLeft: 6 }}>{busy ? "Wait..." : T.adminDeleteWithdraw}</button>
+</div>
+))}
+</div>
+)}
+</div>
+)}
+</div>
+)}
+{zoomPhoto && (
+<div onClick={() => setZoomPhoto("")} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.85)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 999, padding: 16 }}>
+<div>
+<img src={zoomPhoto} style={{ width: "100%", maxWidth: 400, borderRadius: 12 }} />
+<button onClick={() => setZoomPhoto("")} style={{ width: "100%", marginTop: 10, padding: 12, background: "#fff", border: "none", borderRadius: 30, fontWeight: "bold" }}>Close</button>
+</div>
+</div>
+)}
+<div style={{ position: "fixed", bottom: 0, left: "50%", transform: "translateX(-50%)", width: "100%", maxWidth: 430, background: "#fff", borderTop: "1px solid #eee", display: "flex", justifyContent: "space-around", padding: "10px 0", zIndex: 10 }}>
+{[["home","🏠",T.home],["submit","📝",T.submit],["wallet","💰",T.wallet],["info","ℹ️",T.info],["profile","👤",T.profile]].map(([k,ic,lb]:any) => (
+<button key={k} onClick={() => setTab(k)} style={{ border: "none", background: "none", fontWeight: tab === k ? "bold" : "normal", color: tab === k ? "#FF6B00" : "#333", fontSize: 12 }}>{ic}<br />{lb}</button>
+))}
+</div>
+</div>
+);
+}
 LANGS.en = { ...LANGS.te, welcome:"Your Favorite Stores!", welcomeBackSub:"Welcome back to Paisa Vasool!", bannerTitle:"Order in Store! Win Scratch Card!", bannerSub:"After Order Verification + Return Time - Card Will Unlock!", partner:"Partner Stores", loginTitle:"Shop - Scratch - Win Money!", loginReg:"Register", loginLog:"Login" };export default function Home() {
 const [tab, setTab] = useState("home");
 const [photo, setPhoto] = useState("");
