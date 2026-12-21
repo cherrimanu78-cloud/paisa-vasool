@@ -45,7 +45,22 @@ export default function Home() {
   const [orderFilter, setOrderFilter] = useState("All"); const [walletTab, setWalletTab] = useState("cards");
   const [zoomPhoto, setZoomPhoto] = useState(""); const [adminOrderFilter, setAdminOrderFilter] = useState("All");
   const [referInput, setReferInput] = useState(""); const [referPhone, setReferPhone] = useState(""); const [referAmt, setReferAmt] = useState(""); const [referFriendOrder, setReferFriendOrder] = useState("");
-  const [busy, setBusy] = useState(false); const [installPrompt, setInstallPrompt] = useState<any>(null);const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [busy, setBusy] = useState(false);const [installPrompt, setInstallPrompt] = useState<any>(null);
+const installApp = async () => {
+  if (installPrompt) {
+    installPrompt.prompt();
+  } else {
+    alert("Chrome Menu (3 dots) -> Add to Home Screen -> Install Cheyandi!");
+  }
+};
+useEffect(() => {
+  const handler = (e: any) => {
+    e.preventDefault();
+    setInstallPrompt(e);
+  };
+  window.addEventListener('beforeinstallprompt', handler);
+  return () => window.removeEventListener('beforeinstallprompt', handler);
+}, []); const [submitSuccess, setSubmitSuccess] = useState(false);
   const [adminUsers, setAdminUsers] = useState<any[]>([]); const [resetPhone, setResetPhone] = useState(""); const [resetNewPass, setResetNewPass] = useState("");
   const [storeLinks, setStoreLinks] = useState<any[]>(["https://fkrt.co/SeZ6Lm","https://myntr.in/H4Rfdz","https://ajiio.co/icbL2b","https://bilty.co/vA4QYt","https://bilty.co/NsoDnr","https://bilty.co/yyNx1Z","https://bilty.co/LJh3G9"]);
   const T = LANGS[lang] || LANGS.te;
