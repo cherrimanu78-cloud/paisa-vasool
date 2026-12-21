@@ -45,7 +45,7 @@ export default function Home() {
   const [orderFilter, setOrderFilter] = useState("All"); const [walletTab, setWalletTab] = useState("cards");
   const [zoomPhoto, setZoomPhoto] = useState(""); const [adminOrderFilter, setAdminOrderFilter] = useState("All");
   const [referInput, setReferInput] = useState(""); const [referPhone, setReferPhone] = useState(""); const [referAmt, setReferAmt] = useState(""); const [referFriendOrder, setReferFriendOrder] = useState("");
-  const [busy, setBusy] = useState(false); const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [busy, setBusy] = useState(false); const [installPrompt, setInstallPrompt] = useState<any>(null);const [submitSuccess, setSubmitSuccess] = useState(false);
   const [adminUsers, setAdminUsers] = useState<any[]>([]); const [resetPhone, setResetPhone] = useState(""); const [resetNewPass, setResetNewPass] = useState("");
   const [storeLinks, setStoreLinks] = useState<any[]>(["https://fkrt.co/SeZ6Lm","https://myntr.in/H4Rfdz","https://ajiio.co/icbL2b","https://bilty.co/vA4QYt","https://bilty.co/NsoDnr","https://bilty.co/yyNx1Z","https://bilty.co/LJh3G9"]);
   const T = LANGS[lang] || LANGS.te;
@@ -161,7 +161,18 @@ export default function Home() {
    <div style={{ maxWidth: 430, margin: "0 auto", minHeight: "100vh", background: "#FFF8EE", paddingBottom: 90, fontFamily: "sans-serif" }}>
       <div style={{ background: "#0B3D2E", color: "#fff", padding: 16, display: "flex", justifyContent: "space-between", alignItems: "center", borderRadius: "0 0 24px 24px" }}><div onClick={onLogoTap} style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}><div style={{ width: 40, height: 40, background: "linear-gradient(135deg,#FF6B00,#22c55e)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, fontWeight: "bold" }}>₹</div><b style={{ fontSize: 20 }}>Paisa Vasool</b></div><div style={{ display: "flex", alignItems: "center", gap: 8 }}><div onClick={() => { const next = lang === "te" ? "hi" : lang === "hi" ? "en" : "te"; changeLang(next); }} style={{ width: 40, height: 40, background: "#fff", color: "#0B3D2E", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: "bold", cursor: "pointer" }}>{lang === "te" ? "తె" : lang === "hi" ? "हि" : "En"}</div><div onClick={() => setTab("profile")}>{photo ? <img src={photo} style={{ width: 40, height: 40, borderRadius: "50%", objectFit: "cover" }} /> : <div style={{ width: 40, height: 40, background: "rgba(255,255,255,0.2)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>👤</div>}</div></div></div>
       {msg && <div style={{ background: "#D1FAE5", padding: 10, margin: 12, borderRadius: 12, fontSize: 13, textAlign: "center" }}>{msg} <span onClick={() => setMsg("")}>✕</span></div>}
-      {tab === "home" && <div style={{ padding: 16 }}><div style={{ background: "#fff", padding: 14, borderRadius: 14, border: "1px solid #eee" }}><div style={{ fontSize: 18, fontWeight: "bold", color: "#0B3D2E" }}>{T.welcomeBack}, {loggedIn ? name : "Guest"}! 🎉</div><div style={{ fontSize: 13, color: "#666", marginTop: 4 }}>{T.welcomeBackSub}</div><div style={{ fontSize: 13, color: "#666", marginTop: 2 }}>{T.welcome}</div></div>
+      {tab === "home" && <div style={{ padding: 16 }}{/* INSTALL BUTTON */}
+<button 
+  onClick={installApp}
+  style={{
+    width: '100%', background: '#FF6B00', color: 'white',
+    padding: 14, borderRadius: 12, border: 'none',
+    fontSize: 16, fontWeight: 'bold', marginBottom: 12
+  }}
+>
+  📲 App ni Install Chesukondi - Click Cheyandi
+</button>
+                           ><div style={{ background: "#fff", padding: 14, borderRadius: 14, border: "1px solid #eee" }}><div style={{ fontSize: 18, fontWeight: "bold", color: "#0B3D2E" }}>{T.welcomeBack}, {loggedIn ? name : "Guest"}! 🎉</div><div style={{ fontSize: 13, color: "#666", marginTop: 4 }}>{T.welcomeBackSub}</div><div style={{ fontSize: 13, color: "#666", marginTop: 2 }}>{T.welcome}</div></div>
       <div style={{ marginTop: 12, borderRadius: 16, overflow: "hidden", position: "relative", background: BANNERS[bannerIdx].bg, color: "#fff", padding: 16, minHeight: 90 }}>{bannerPhotos[bannerIdx] ? <img src={bannerPhotos[bannerIdx]} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /> : null}<div style={{ position: "relative" }}><b>{BANNERS[bannerIdx].t}</b><div style={{ fontSize: 13, marginTop: 6 }}>{BANNERS[bannerIdx].s}</div></div></div>
       <div style={{ background: "linear-gradient(90deg,#FF6B00,#0B3D2E)", color: "#fff", padding: 16, borderRadius: 16, marginTop: 12 }}><b>{T.bannerTitle}</b><div style={{ fontSize: 13, marginTop: 6 }}>{T.bannerSub}</div></div>
       <div style={{ display: "flex", gap: 10, marginTop: 12 }}><button onClick={() => setTab("track")} style={{ flex: 1, background: "#fff", border: "1px solid #eee", padding: 12, borderRadius: 12, fontWeight: "bold" }}>{T.track}</button><button onClick={() => setTab("refer")} style={{ flex: 1, background: "#fff", border: "1px solid #eee", padding: 12, borderRadius: 12, fontWeight: "bold" }}>{T.refer}</button></div>
