@@ -172,6 +172,7 @@ useEffect(() => {
       </div>
     </div>
   );
+}
   return (
    <div style={{ maxWidth: 430, margin: "0 auto", minHeight: "100vh", background: "#FFF8EE", paddingBottom: 90, fontFamily: "sans-serif" }}>
       <div style={{ background: "#0B3D2E", color: "#fff", padding: 16, display: "flex", justifyContent: "space-between", alignItems: "center", borderRadius: "0 0 24px 24px" }}><div onClick={onLogoTap} style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}><div style={{ width: 40, height: 40, background: "linear-gradient(135deg,#FF6B00,#22c55e)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, fontWeight: "bold" }}>₹</div><b style={{ fontSize: 20 }}>Paisa Vasool</b></div><div style={{ display: "flex", alignItems: "center", gap: 8 }}><div onClick={() => { const next = lang === "te" ? "hi" : lang === "hi" ? "en" : "te"; changeLang(next); }} style={{ width: 40, height: 40, background: "#fff", color: "#0B3D2E", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: "bold", cursor: "pointer" }}>{lang === "te" ? "తె" : lang === "hi" ? "हि" : "En"}</div><div onClick={() => setTab("profile")}>{photo ? <img src={photo} style={{ width: 40, height: 40, borderRadius: "50%", objectFit: "cover" }} /> : <div style={{ width: 40, height: 40, background: "rgba(255,255,255,0.2)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>👤</div>}</div></div></div>
