@@ -46,7 +46,7 @@ export default function Home() {
   const [zoomPhoto, setZoomPhoto] = useState(""); const [adminOrderFilter, setAdminOrderFilter] = useState("All");
   const [referInput, setReferInput] = useState(""); const [referPhone, setReferPhone] = useState(""); const [referAmt, setReferAmt] = useState(""); const [referFriendOrder, setReferFriendOrder] = useState("");
   const [busy, setBusy] = useState(false);const [installPrompt, setInstallPrompt] = useState<any>(null);
-const installApp = async () => {
+  const installApp = async () => {
   if (installPrompt) {
     installPrompt.prompt();
   } else {
